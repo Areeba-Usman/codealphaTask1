@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Gallery</title>
+</head>
+<body>
+    <div class="galleryOverlay"></div>
+    <div class="imgBox">
+        <span>&times;</span>
+        <img src="img1.jpg" alt="">
+    </div>
+    <div class="container" id="gallery">
+        <div class="galleryItems">
+            <img src="img1.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img2.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img3.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img4.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img5.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img6.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img7.jpg" alt="">
+        </div>
+        <div class="galleryItems">
+            <img src="img8.jpg" alt="">
+        </div>
+    </div>
+</body>
+
+<script>
+
+    let overlay=document.querySelector(".galleryOverlay");
+let imageBox=document.querySelector(".imgBox");
+let img=document.querySelector(".imgBox img");
+let close=document.querySelector(".imgBox span");
+
+let gallery=document.querySelector(".container");
+
+gallery.addEventListener("click",(event)=>{
+    if(event.target.tagName === "IMG"){
+        let currentImagePath = event.target.src;
+
+        overlay.classList.add('galleryOverlayShow');
+        imageBox.classList.add('imgBoxShow');
+        img.src=currentImagePath;
+    }
+});
+
+close.addEventListener("click",()=>{
+    overlay.classList.remove("galleryOverlayShow");
+    imageBox.classList.remove("imgBoxShow");
+});
+
+
+    
+</script>
+</html>
